@@ -9,6 +9,7 @@ import joblib
 import pandas as pd
 from fastapi import FastAPI
 from pydantic import BaseModel, Field
+from prometheus_fastapi_instrumentator import Instrumentator
 
 from src import schema
 
@@ -20,6 +21,7 @@ meta = json.loads((MODEL_DIR / "metadata.json").read_text(encoding="utf-8"))
 meta["model_version"] = os.getenv("GIT_SHA", "local")
 
 app = FastAPI(title="AI381 churn API", version=meta["model_version"])
+Instrumentator().instrument(app).expose(app)
 
 
 class Customer(BaseModel):
