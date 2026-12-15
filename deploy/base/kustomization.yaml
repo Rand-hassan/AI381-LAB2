@@ -15,4 +15,4 @@ resources:
 images:
   - name: churn-api
     newName: ghcr.io/rand-hassan/ai381-lab2
-    newTag: 66dbe85ebd915e4007bc7e681363279ff8529277
+    newTag: a1770d5089010718edb5e4f4adea2d3ace501fc4
