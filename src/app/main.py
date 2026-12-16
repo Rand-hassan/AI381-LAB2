@@ -9,6 +9,7 @@ import joblib
 import pandas as pd
 from fastapi import FastAPI
 from prometheus_fastapi_instrumentator import Instrumentator
+from prometheus_client import Histogram
 from pydantic import BaseModel, Field
 
 from src import schema
@@ -22,6 +23,12 @@ meta["model_version"] = os.getenv("GIT_SHA", "local")
 
 app = FastAPI(title="AI381 churn API", version=meta["model_version"])
 Instrumentator().instrument(app).expose(app)
+
+prediction_probability = Histogram(
+    "churn_prediction_probability",
+    "Distribution of churn prediction probabilities",
+    buckets=(0.0, 0.1, 0.2, 0.3, 0.4, 0.5, 0.6, 0.7, 0.8, 0.9, 1.0),
+)
 
 
 class Customer(BaseModel):
@@ -42,6 +49,7 @@ def health():
 def predict(customer: Customer):
     X = pd.DataFrame([customer.model_dump()])[schema.FEATURES]
     probability = float(model.predict_proba(X)[0, 1])
+    prediction_probability.observe(probability)
 
     return {
         "churn_probability": round(probability, 3),
