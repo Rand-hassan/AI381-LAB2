@@ -10,6 +10,7 @@ on:
       - "churn_v1.csv"
       - "churn_v2.csv"
       - "requirements*.txt"
+      - "!requirements.txt"
       - "artifacts/**"
       - "docker-compose.mlflow.yml"
       - "!src/app/**"
@@ -24,6 +25,7 @@ on:
       - "churn_v1.csv"
       - "churn_v2.csv"
       - "requirements*.txt"
+      - "!requirements.txt"
       - "artifacts/**"
       - "docker-compose.mlflow.yml"
       - "!src/app/**"
@@ -89,3 +91,4 @@ jobs:
           } >> "$GITHUB_STEP_SUMMARY"
 
       # Deployment will be added in the next part.
+

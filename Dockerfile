@@ -22,7 +22,7 @@ ENV GIT_SHA=${GIT_SHA}
 RUN apt-get update && apt-get upgrade -y \
     && rm -rf /var/lib/apt/lists/* \
     && pip install --no-cache-dir --upgrade pip setuptools wheel \
-    && useradd --create-home appuser
+    && useradd --uid 10001 --create-home appuser
 
 COPY --from=builder /install /usr/local
 

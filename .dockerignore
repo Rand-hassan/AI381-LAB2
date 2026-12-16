@@ -1,0 +1,13 @@
+.git
+.venv
+__pycache__
+*.pyc
+.pytest_cache
+.mypy_cache
+.ipynb_checkpoints
+*.ipynb
+tests/
+deploy/
+monitoring/
+churn_v1.csv
+churn_v2.csv
