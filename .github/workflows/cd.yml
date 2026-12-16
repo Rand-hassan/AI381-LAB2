@@ -4,6 +4,8 @@ name: AI381 CD
 on:
   push:
     branches: [main]
+    paths-ignore:
+      - "deploy/base/kustomization.yaml"
 
 permissions:
   contents: read
