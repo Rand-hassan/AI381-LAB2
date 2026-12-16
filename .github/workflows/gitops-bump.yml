@@ -17,34 +17,14 @@ jobs:
     runs-on: ubuntu-latest
 
     permissions:
-      contents: read
+      contents: write
+      pull-requests: write
 
     env:
       IMAGE_TAG: ${{ github.event.workflow_run.head_sha }}
+      GH_TOKEN: ${{ secrets.GITOPS_TOKEN }}
 
     steps:
-      - name: Verify token is available
-        env:
-          GITOPS_TOKEN: ${{ secrets.GITOPS_TOKEN }}
-        run: |
-          if [ -z "$GITOPS_TOKEN" ]; then
-            echo "GITOPS_TOKEN is missing"
-            exit 1
-          else
-            echo "GITOPS_TOKEN is available"
-          fi
-
-      - name: Verify repository access
-        env:
-          GITOPS_TOKEN: ${{ secrets.GITOPS_TOKEN }}
-        run: |
-          STATUS=$(curl -s -o /dev/null -w "%{http_code}" \
-            -H "Authorization: Bearer $GITOPS_TOKEN" \
-            -H "Accept: application/vnd.github+json" \
-            https://api.github.com/repos/Rand-hassan/AI381-LAB2)
-          echo "GitHub API status: $STATUS"
-          test "$STATUS" = "200"
-
       - name: Checkout main
         uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
         with:
@@ -55,10 +35,32 @@ jobs:
         run: |
           sed -i "s/newTag:.*/newTag: ${IMAGE_TAG}/" deploy/base/kustomization.yaml
 
-      - name: Commit and push
+      - name: Create GitOps Pull Request
         run: |
+          BRANCH="gitops-bump-${IMAGE_TAG}"
+
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+
+          git switch -c "$BRANCH"
           git add deploy/base/kustomization.yaml
-          git diff --cached --quiet || git commit -m "chore(gitops): update image to ${IMAGE_TAG}"
-          git push origin HEAD:main
+
+          if git diff --cached --quiet; then
+            echo "No image tag changes."
+            exit 0
+          fi
+
+          git commit -m "chore(gitops): update image to ${IMAGE_TAG}"
+          git push origin "$BRANCH"
+
+          EXISTING_PR=$(gh pr list --head "$BRANCH" --base main --json url --jq '.[0].url')
+
+          if [ -z "$EXISTING_PR" ]; then
+            gh pr create \
+              --base main \
+              --head "$BRANCH" \
+              --title "chore(gitops): update image to ${IMAGE_TAG}" \
+              --body "Automated GitOps image update after successful CI/CD."
+          else
+            echo "Pull Request already exists: $EXISTING_PR"
+          fi
