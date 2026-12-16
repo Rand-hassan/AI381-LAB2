@@ -34,6 +34,17 @@ jobs:
             echo "GITOPS_TOKEN is available"
           fi
 
+      - name: Verify repository access
+        env:
+          GITOPS_TOKEN: ${{ secrets.GITOPS_TOKEN }}
+        run: |
+          STATUS=$(curl -s -o /dev/null -w "%{http_code}" \
+            -H "Authorization: Bearer $GITOPS_TOKEN" \
+            -H "Accept: application/vnd.github+json" \
+            https://api.github.com/repos/Rand-hassan/AI381-LAB2)
+          echo "GitHub API status: $STATUS"
+          test "$STATUS" = "200"
+
       - name: Checkout main
         uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
         with:
