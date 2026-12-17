@@ -16,6 +16,7 @@ on:
       - "!src/app/**"
       - "!scripts/smoke_test.sh"
       - "!.github/workflows/train.yml"
+      - "!requirements-mlops.txt"
 
   push:
     branches: [main]
@@ -31,6 +32,7 @@ on:
       - "!src/app/**"
       - "!scripts/smoke_test.sh"
       - "!.github/workflows/train.yml"
+      - "!requirements-mlops.txt"
 
   workflow_dispatch:
 
