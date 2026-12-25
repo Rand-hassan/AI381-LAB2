@@ -40,7 +40,7 @@ def one_request(base_url: str, model: str, max_tokens: int) -> tuple[float, int,
         headers={"Content-Type": "application/json"},
     )
     start, first, tokens = time.perf_counter(), None, 0
-    with urllib.request.urlopen(req, timeout=900) as resp:
+    with urllib.request.urlopen(req, timeout=3600) as resp:
         for raw in resp:
             line = raw.decode("utf-8").strip()
             if not line.startswith("data:"):

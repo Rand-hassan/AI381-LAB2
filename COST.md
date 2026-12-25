@@ -54,3 +54,34 @@ Azure Container Apps is a better choice for simpler containerized applications t
 ## Conclusion
 
 Based on the selected pricing assumptions, Azure Container Apps has the lower estimated monthly cost at $0.00, compared with $239.73 for the AKS setup. For this small Churn Prediction API, Container Apps is a cost-effective option for a low-traffic deployment, while AKS provides more control and flexibility for Kubernetes-based production environments.
+
+## Cloud CPU Benchmark – Option B
+
+### Configuration
+- Model: `qwen2.5:3b`
+- Container image: `ghcr.io/rand-hassan/ai381-lab2-llm:21e22be`
+- Resources: 2 vCPU / 4 GiB RAM
+- Cost per hour: $0.216
+- Requests: 1 per concurrency level
+- Max tokens: 8
+- Benchmark command:
+
+```powershell
+python -m llm.benchmark --base-url http://localhost:8003/v1 --model qwen2.5:3b --requests 1 --max-tokens 8 --cost-per-hour 0.216
+```
+
+### Results
+
+| Concurrency | TTFT median (s) | TTFT worst (s) | Tokens/s (all requests) | Cost per 1M tokens |
+|---|---:|---:|---:|---:|
+| 1 | 48.20 | 48.20 | 0.0* | $2864.07 |
+| 4 | 46.90 | 46.90 | 0.0* | $2858.09 |
+
+*The displayed throughput is rounded to one decimal place. The actual throughput was non-zero.*
+
+### Notes
+This benchmark used a small sample of one request per concurrency level and a maximum of 8 generated tokens to reduce execution time on the CPU-limited container.
+
+The concurrency-4 result should be interpreted as a limited sample, not a full four-request concurrent load test.
+
+The cloud CPU benchmark used `qwen2.5:3b`, while the local GPU benchmark used `qwen3:4b-instruct`. Therefore, the results are not a direct model-to-model performance comparison.
