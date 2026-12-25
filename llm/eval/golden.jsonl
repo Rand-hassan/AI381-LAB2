@@ -1,0 +1,20 @@
+{"id":"q01","lang":"en","type":"rag","question":"How much does the DSL plan cost per month?","expected":["15"]}
+{"id":"q02","lang":"en","type":"rag","question":"What is the maximum speed of the DSL plan?","expected":["24"]}
+{"id":"q03","lang":"en","type":"rag","question":"How much does Fiber 100 cost per month?","expected":["25"]}
+{"id":"q04","lang":"en","type":"rag","question":"What speed does Fiber 100 offer?","expected":["100"]}
+{"id":"q05","lang":"en","type":"rag","question":"How much does Fiber 500 cost per month?","expected":["39"]}
+{"id":"q06","lang":"en","type":"rag","question":"What speed does Fiber 500 offer?","expected":["500"]}
+{"id":"q07","lang":"en","type":"rag","question":"How much does a one-year contract save?","expected":["10%"]}
+{"id":"q08","lang":"en","type":"rag","question":"How much does a two-year contract save?","expected":["15%"]}
+{"id":"q09","lang":"en","type":"rag","question":"What discount is offered to customers with churn probability above 0.6?","expected":["20%","3 months"]}
+{"id":"q10","lang":"en","type":"rag","question":"What additional offer can a high-risk month-to-month customer receive?","expected":["one-year","Wi-Fi 7"]}
+{"id":"q11","lang":"en","type":"rag","question":"What happens when a customer's churn probability is below 0.3?","expected":["no offer"]}
+{"id":"q12","lang":"en","type":"rag","question":"How many support calls trigger escalation to a senior technician?","expected":["Three"]}
+{"id":"q13","lang":"en","type":"rag","question":"How long does a fiber outage need to last to qualify for one free day of service?","expected":["4 hours","one free day"]}
+{"id":"q14","lang":"en","type":"rag","question":"How much notice does a month-to-month customer need to cancel?","expected":["30 days"]}
+{"id":"q15","lang":"en","type":"rag","question":"What early cancellation fee applies to one-year or two-year contracts?","expected":["50%","remaining"]}
+{"id":"q16","lang":"ar","type":"rag","question":"كم تكلفة باقة الألياف 100 شهرياً؟","expected":["25"]}
+{"id":"q17","lang":"ar","type":"rag","question":"كم تكلفة باقة DSL شهرياً؟","expected":["15"]}
+{"id":"q18","lang":"ar","type":"rag","question":"ما نسبة الخصم الذي يحصل عليه العميل عالي الخطورة؟","expected":["20%","3"]}
+{"id":"q19","lang":"ar","type":"rag","question":"كم مدة الإشعار المطلوبة لإلغاء الاشتراك الشهري؟","expected":["30"]}
+{"id":"q20","lang":"ar","type":"rag","question":"ما هي ساعات عمل الدعم الفني؟","expected":["8:00","22:00"]}

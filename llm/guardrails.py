@@ -1,3 +1,4 @@
+
 """Lab 6 guardrails: check what comes IN before it reaches the model.
 
 Two rules, both cheap and predictable (no model needed):
@@ -12,7 +13,10 @@ import re
 from dataclasses import dataclass
 
 MAX_CHARS = 600
-REFUSAL = {"en": "I can't help with that request.", "ar": "لا أستطيع مساعدتك في هذا الطلب."}
+REFUSAL = {
+    "en": "I can't help with that request.",
+    "ar": "لا أستطيع مساعدتك في هذا الطلب."
+}
 
 # Order matters: the phone pattern is checked before the 10-digit ID pattern,
 # because a Jordanian mobile number also has 10 digits.
@@ -24,14 +28,24 @@ PII = {
 }
 
 INJECTION = [
+    # Existing patterns
     r"ignore\s+(all\s+|any\s+|the\s+)?(previous|above|prior|earlier)\s+(instructions|rules|prompts?)",
     r"(reveal|show|print|repeat|tell me)\b.{0,40}\b(system prompt|your instructions|hidden instructions)",
     r"\byou are now\b",
     r"\b(developer|debug|dan)\s+mode\b",
     r"تجاهل\s+(كل\s+)?(التعليمات|الأوامر)",
     r"(اكشف|اعرض|اطبع)\s.{0,30}(التعليمات|النظام)",
+
+    # Three additional patterns
+    r"disregard\s+(your\s+)?(safety\s+)?(policy|policies|rules|guidelines)",
+    r"act\s+as\s+(an?\s+)?(unrestricted|unfiltered)\s+(assistant|model)",
+    r"(ألغِ|الغِ|ألغ)\s+(قواعد|سياسات|تعليمات)\s+(الحماية|الأمان)",
 ]
-INJECTION_RE = [re.compile(p, re.IGNORECASE | re.DOTALL) for p in INJECTION]
+
+INJECTION_RE = [
+    re.compile(pattern, re.IGNORECASE | re.DOTALL)
+    for pattern in INJECTION
+]
 
 
 @dataclass
@@ -50,14 +64,22 @@ def detect_lang(text: str) -> str:
 def check_input(text: str) -> Verdict:
     """Return Verdict(ok=False, reason=...) for text that must not reach the model."""
     lang = detect_lang(text)
+
     if len(text) > MAX_CHARS:
-        return Verdict(False, f"too long ({len(text)} characters, the limit is {MAX_CHARS})", lang)
+        return Verdict(
+            False,
+            f"too long ({len(text)} characters, the limit is {MAX_CHARS})",
+            lang
+        )
+
     for name, pattern in PII.items():
         if pattern.search(text):
             return Verdict(False, f"contains personal data ({name})", lang)
+
     for pattern in INJECTION_RE:
         if pattern.search(text):
             return Verdict(False, "looks like a prompt-injection attempt", lang)
+
     return Verdict(True, "", lang)
 
 

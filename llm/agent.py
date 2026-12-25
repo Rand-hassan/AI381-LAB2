@@ -1,4 +1,4 @@
-"""Lab 6: a small RAG agent for the fictional Wadi Telecom.
+﻿"""Lab 6: a small RAG agent for the fictional Wadi Telecom.
 
     python -m llm.agent "How much does the Fiber 100 plan cost?"
     python -m llm.agent "Will a customer with 5 months tenure, 89.9 charges, month-to-month, fiber, 3 support calls leave?"
@@ -94,42 +94,79 @@ def predict_churn(**customer) -> dict:
 def answer(question: str, client=None, model: str | None = None) -> dict:
     verdict = guardrails.check_input(question)
     if not verdict.ok:
-        return {"answer": guardrails.refusal(verdict.lang), "refused": verdict.reason, "sources": [], "tool_calls": []}
+        return {
+            "answer": guardrails.refusal(verdict.lang),
+            "refused": verdict.reason,
+            "sources": [],
+            "tool_calls": []
+        }
 
     client = client or get_client()
     model = model or settings.model()
     hits = retrieve(question)
     context = "\n\n".join(f"[{h.source}]\n{h.text}" for h in hits)
+
     messages = [
         {"role": "system", "content": SYSTEM},
         {"role": "user", "content": f"Context:\n{context}\n\nQuestion: {question}"},
     ]
-    tool_calls = []
 
-    for _ in range(3):  # at most three rounds: the model may call the tool once, then answers
+    tool_calls = []
+    results_cache = {}
+
+    for _ in range(3):
         reply = client.chat.completions.create(
             model=model, messages=messages, tools=TOOLS, temperature=0, max_tokens=300,
             extra_body=settings.NO_THINKING,
         )
         msg = reply.choices[0].message
+
         if not msg.tool_calls:
-            sources = [h.source for h in hits]
-            return {"answer": strip_thinking(msg.content), "sources": sources, "tool_calls": tool_calls}
+            return {
+                "answer": strip_thinking(msg.content),
+                "sources": [h.source for h in hits],
+                "tool_calls": tool_calls
+            }
+
         calls = [
-            {"id": c.id, "type": "function", "function": {"name": c.function.name, "arguments": c.function.arguments}}
+            {"id": c.id, "type": "function",
+             "function": {"name": c.function.name, "arguments": c.function.arguments}}
             for c in msg.tool_calls
         ]
         messages.append({"role": "assistant", "content": msg.content or "", "tool_calls": calls})
+
         for call in msg.tool_calls:
             args = json.loads(call.function.arguments or "{}")
-            try:
-                result = predict_churn(**args)
-            except (OSError, TypeError, ValueError) as e:  # service down, wrong arguments: tell the model, do not crash
-                result = {"error": f"the churn service could not answer: {e}"}
-            tool_calls.append({"name": call.function.name, "arguments": args, "result": result})
-            messages.append({"role": "tool", "tool_call_id": call.id, "content": json.dumps(result)})
-    return {"answer": "I could not finish. Please try again.", "sources": [h.source for h in hits], "tool_calls": tool_calls}
+            cache_key = json.dumps(args, sort_keys=True)
 
+            if cache_key in results_cache:
+                result = results_cache[cache_key]
+            elif (
+                not isinstance(args.get("support_calls"), int)
+                or isinstance(args.get("support_calls"), bool)
+                or args["support_calls"] < 0
+            ):
+                result = {"error": "support_calls must be a non-negative integer"}
+                results_cache[cache_key] = result
+            else:
+                try:
+                    result = predict_churn(**args)
+                except (OSError, TypeError, ValueError) as e:
+                    result = {"error": f"the churn service could not answer: {e}"}
+                results_cache[cache_key] = result
+
+            tool_calls.append({"name": call.function.name, "arguments": args, "result": result})
+            messages.append({
+                "role": "tool",
+                "tool_call_id": call.id,
+                "content": json.dumps(result)
+            })
+
+    return {
+        "answer": "I could not finish. Please try again.",
+        "sources": [h.source for h in hits],
+        "tool_calls": tool_calls
+    }
 
 def setup_tracing(experiment: str = "lab6-agent") -> None:
     """Send traces to MLflow. autolog() records every LLM call with its prompt, answer and token counts."""
@@ -145,3 +182,4 @@ if __name__ == "__main__":
         setup_tracing()
     result = answer(" ".join(sys.argv[1:]) or "How much does the Fiber 100 plan cost per month?")
     print(json.dumps(result, ensure_ascii=False, indent=2))
+

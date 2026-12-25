@@ -1,0 +1,174 @@
+{
+  "summary": {
+    "questions": 20,
+    "exact_match": 1.0,
+    "judge": 0.925,
+    "exact_by_language": {
+      "ar": 1.0,
+      "en": 1.0
+    },
+    "threshold": 0.7
+  },
+  "results": [
+    {
+      "id": "q01",
+      "lang": "en",
+      "type": "rag",
+      "exact": true,
+      "judge": 1.0,
+      "answer": "The DSL plan costs 15 JOD per month. [Source: file.md]"
+    },
+    {
+      "id": "q02",
+      "lang": "en",
+      "type": "rag",
+      "exact": true,
+      "judge": 1.0,
+      "answer": "The maximum speed of the DSL plan is 24 Mbps. [Source: file.md]"
+    },
+    {
+      "id": "q03",
+      "lang": "en",
+      "type": "rag",
+      "exact": true,
+      "judge": 1.0,
+      "answer": "The Fiber 100 plan costs 25 JOD per month. [Source: file.md]"
+    },
+    {
+      "id": "q04",
+      "lang": "en",
+      "type": "rag",
+      "exact": true,
+      "judge": 1.0,
+      "answer": "The Fiber 100 plan offers speeds up to 100 Mbps. [Source: file.md]"
+    },
+    {
+      "id": "q05",
+      "lang": "en",
+      "type": "rag",
+      "exact": true,
+      "judge": 1.0,
+      "answer": "The Fiber 500 plan costs 39 JOD per month. [Source: file.md]"
+    },
+    {
+      "id": "q06",
+      "lang": "en",
+      "type": "rag",
+      "exact": true,
+      "judge": 1.0,
+      "answer": "The Fiber 500 plan offers speeds up to 500 Mbps. [Source: file.md]"
+    },
+    {
+      "id": "q07",
+      "lang": "en",
+      "type": "rag",
+      "exact": true,
+      "judge": 1.0,
+      "answer": "A one-year contract saves 10% compared to a month-to-month plan. [Source: file.md]"
+    },
+    {
+      "id": "q08",
+      "lang": "en",
+      "type": "rag",
+      "exact": true,
+      "judge": 1.0,
+      "answer": "A two-year contract saves 15% compared with a month-to-month plan. [Source: file.md]"
+    },
+    {
+      "id": "q09",
+      "lang": "en",
+      "type": "rag",
+      "exact": true,
+      "judge": 1.0,
+      "answer": "The discount offered to customers with a churn probability above 0.6 is a 20% discount for 3 months. [Source: file.md]"
+    },
+    {
+      "id": "q10",
+      "lang": "en",
+      "type": "rag",
+      "exact": true,
+      "judge": 0.0,
+      "answer": "A high-risk month-to-month customer, with a churn probability above 0.6, can receive a 20% discount for 3 months and a one-year contract with a free Wi-Fi 7 router. [Source: file.md]"
+    },
+    {
+      "id": "q11",
+      "lang": "en",
+      "type": "rag",
+      "exact": true,
+      "judge": 1.0,
+      "answer": "When a customer's churn probability is below 0.3, they receive no offer. [Source: file.md]"
+    },
+    {
+      "id": "q12",
+      "lang": "en",
+      "type": "rag",
+      "exact": true,
+      "judge": 1.0,
+      "answer": "Three or more support calls in one month trigger escalation to a senior technician. [Source: file.md]"
+    },
+    {
+      "id": "q13",
+      "lang": "en",
+      "type": "rag",
+      "exact": true,
+      "judge": 0.5,
+      "answer": "A fiber outage needs to last longer than 4 hours to qualify for one free day of service. [Source: file.md]"
+    },
+    {
+      "id": "q14",
+      "lang": "en",
+      "type": "rag",
+      "exact": true,
+      "judge": 1.0,
+      "answer": "A month-to-month customer needs 30 days' notice to cancel. [Source: file.md]"
+    },
+    {
+      "id": "q15",
+      "lang": "en",
+      "type": "rag",
+      "exact": true,
+      "judge": 1.0,
+      "answer": "The early cancellation fee for one-year or two-year contracts is 50% of the remaining monthly fees. This fee applies if the customer cancels early before the end of the contract term. [Source: file.md]"
+    },
+    {
+      "id": "q16",
+      "lang": "ar",
+      "type": "rag",
+      "exact": true,
+      "judge": 1.0,
+      "answer": "تكلفة باقة الألياف 100 شهرياً هي 25 ديناراً. [Source: file.md]"
+    },
+    {
+      "id": "q17",
+      "lang": "ar",
+      "type": "rag",
+      "exact": true,
+      "judge": 1.0,
+      "answer": "تكلفة باقة DSL شهرياً هي 15 ديناراً. [Source: file.md]"
+    },
+    {
+      "id": "q18",
+      "lang": "ar",
+      "type": "rag",
+      "exact": true,
+      "judge": 1.0,
+      "answer": "العميل عالي الخطورة يحصل على خصم بنسبة 20% لمدة 3 أشهر. [Source: file.md]"
+    },
+    {
+      "id": "q19",
+      "lang": "ar",
+      "type": "rag",
+      "exact": true,
+      "judge": 1.0,
+      "answer": "مدة الإشعار المطلوبة لإلغاء الاشتراك الشهري هي 30 يوماً. [Source: file.md]"
+    },
+    {
+      "id": "q20",
+      "lang": "ar",
+      "type": "rag",
+      "exact": true,
+      "judge": 1.0,
+      "answer": "الدعم الفني متاح يومياً من الساعة 8:00 حتى 22:00. [Source: file.md]"
+    }
+  ]
+}
